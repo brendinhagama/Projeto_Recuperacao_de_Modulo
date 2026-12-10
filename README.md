@@ -76,12 +76,12 @@ Teste:
 | K | Acurácia treino | Acurácia teste |
 |---:|---:|---:|
 | 3 | 89,51% | 68,49% |
-| 5 | 85,66% | **68,70%** |
-| 7 | 83,49% | 68,56% |
-| 9 | 81,88% | **68,70%** |
+| 5 | 85,66% | **68,77%** |
+| 7 | 83,47% | 68,63% |
+| 9 | 81,88% | 68,70% |
 | 11 | 80,66% | 68,35% |
 
-Melhor configuração: **K=5**, com aproximadamente **68,70%** de acurácia no teste. K=9 apresenta o mesmo valor de teste, mas K=5 possui menor complexidade.
+Melhor configuração: **K=5**, com aproximadamente **68,77%** de acurácia no teste. K=9 obteve 68,70%.
 
 ### Árvore de Decisão
 
@@ -98,44 +98,51 @@ A configuração recomendada é `max_depth=7`, pois apresentou a maior acurácia
 
 ## 5. Veredito
 
-A **Árvore de Decisão com `max_depth=7`** foi escolhida como modelo final, com aproximadamente **78,28% de acurácia no conjunto de teste**, superior ao melhor KNN (68,70%).
+A **Árvore de Decisão com `max_depth=7`** foi escolhida como modelo final, com aproximadamente **78,28% de acurácia no conjunto de teste**, superior ao melhor KNN (68,77%).
 
 ## 6. Como executar
 
 ### Instalação
 
+Na raiz do projeto, execute:
+
 ```bash
 pip install -r requirements.txt
 ```
 
+### Preparação da base
+
+O arquivo CSV está armazenado em `Data/dataset_recuperacao_telecom.csv`. O Notebook utiliza o nome do arquivo sem indicar a pasta; portanto, para executá-lo a partir da raiz do projeto sem modificar o Notebook, copie a base para a raiz.
+
+No PowerShell, execute:
+
+```powershell
+Copy-Item .\Data\dataset_recuperacao_telecom.csv .\dataset_recuperacao_telecom.csv
+```
+
 ### Execução
 
-Abra:
+Abra o arquivo:
 
 ```text
-notebooks/projeto_recuperacao_de_modulo.ipynb
+Notebook/projeto_recuperacao_de_modulo.ipynb
 ```
 
 e execute as células em ordem.
 
-A base deve estar em:
-
-```text
-dataset_recuperacao_telecom.csv
-```
-
 ## 7. Estrutura do projeto
 
 ```text
-projeto_recuperacao_de_modulo/
-├── data/
+Projeto_Recuperacao_de_Modulo/
+├── Data/
 │   └── dataset_recuperacao_telecom.csv
-├── notebooks/
+├── Graficos/
+├── Notebook/
 │   └── projeto_recuperacao_de_modulo.ipynb
 ├── requirements.txt
 ├── README.md
+├── GIT_PLAN.md
 └── .gitignore
-└── Gráficos
 ```
 
 ## 8. Melhorias futuras
@@ -146,5 +153,3 @@ projeto_recuperacao_de_modulo/
 - utilizar técnicas específicas para dados categóricos no balanceamento;
 - criar uma API para disponibilizar as previsões;
 - monitorar drift dos dados após implantação.
-
-
